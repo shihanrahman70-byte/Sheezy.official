@@ -1,0 +1,1260 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheezy.official — Minimalist Aesthetic Fashion</title>
+
+    <!-- Google Fonts: Playfair Display (Editorial Serif) & Inter (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration for Custom Fonts & Luxury Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        alabaster: '#FAF9F6',
+                        sand: '#EFECE6',
+                        charcoal: '#1C1917',
+                        stoneMuted: '#78716C',
+                        terracotta: '#A67B5B',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-alabaster text-charcoal font-sans antialiased selection:bg-charcoal selection:text-alabaster overflow-x-hidden">
+
+    <!-- ==========================================
+         TOP ANNOUNCEMENT BAR
+    =========================================== -->
+    <div class="bg-charcoal text-alabaster text-xs tracking-widest uppercase py-2.5 px-4 text-center">
+        <span>Complimentary Delivery in Dhaka on orders over ৳3,500 &nbsp;•&nbsp; Use code </span>
+        <button onclick="copyPromoCode('SHEEZY10')" class="underline font-medium hover:text-terracotta transition cursor-pointer" title="Click to copy code">SHEEZY10</button>
+        <span> for 10% off</span>
+    </div>
+
+    <!-- ==========================================
+         STICKY NAVIGATION BAR
+    =========================================== -->
+    <header class="sticky top-0 z-40 bg-alabaster/90 backdrop-blur-md border-b border-stone-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="p-2.5 -ml-2 text-charcoal hover:bg-sand rounded-lg transition" aria-label="Open menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Brand Logo -->
+                <a href="#" class="flex flex-col items-center md:items-start group">
+                    <span class="font-serif text-xl md:text-2xl tracking-[0.2em] font-medium text-charcoal group-hover:opacity-80 transition">SHEEZY.OFFICIAL</span>
+                    <span class="text-[9px] tracking-[0.35em] uppercase text-stoneMuted -mt-0.5">Dhaka • Est. 2026</span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-xs tracking-[0.15em] uppercase font-medium text-stone-600">
+                    <a href="#collection" class="hover:text-charcoal transition py-2">Collection</a>
+                    <a href="#lookbook" class="hover:text-charcoal transition py-2">Lookbook</a>
+                    <a href="#story" class="hover:text-charcoal transition py-2">Philosophy</a>
+                    <a href="#client-inquiry" class="hover:text-charcoal transition py-2">Bespoke &amp; Clients</a>
+                </nav>
+
+                <!-- Right Actions: Search & Cart -->
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    <!-- Search Toggle -->
+                    <button onclick="toggleSearchBar()" class="p-2.5 text-charcoal hover:bg-sand rounded-full transition" aria-label="Search products">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Shopping Bag Button -->
+                    <button onclick="toggleCart(true)" class="relative p-2.5 text-charcoal hover:bg-sand rounded-full transition flex items-center gap-1.5" aria-label="Open shopping bag">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span id="cartBadge" class="absolute top-1 right-1 bg-charcoal text-alabaster text-[10px] font-medium w-4 h-4 rounded-full flex items-center justify-center transition-transform scale-0">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expandable Search Bar -->
+        <div id="searchBarContainer" class="hidden border-t border-stone-200 bg-alabaster px-4 py-3">
+            <div class="max-w-3xl mx-auto flex items-center gap-3">
+                <svg class="w-4 h-4 text-stoneMuted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                </svg>
+                <input id="searchInput" type="text" oninput="handleSearch(this.value)" placeholder="Search linen shirts, trench coats, silk dresses..." class="w-full bg-transparent text-sm focus:outline-none placeholder:text-stone-400">
+                <button onclick="clearSearch()" class="text-xs uppercase tracking-wider text-stoneMuted hover:text-charcoal px-2 py-1">Close</button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Menu -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-stone-200 bg-alabaster px-6 py-5 space-y-4">
+            <a href="#collection" onclick="toggleMobileMenu()" class="block text-sm tracking-[0.15em] uppercase py-1 text-charcoal">Collection</a>
+            <a href="#lookbook" onclick="toggleMobileMenu()" class="block text-sm tracking-[0.15em] uppercase py-1 text-charcoal">Lookbook</a>
+            <a href="#story" onclick="toggleMobileMenu()" class="block text-sm tracking-[0.15em] uppercase py-1 text-charcoal">Philosophy</a>
+            <a href="#client-inquiry" onclick="toggleMobileMenu()" class="block text-sm tracking-[0.15em] uppercase py-1 text-charcoal">Bespoke &amp; Clients</a>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         EDITORIAL HERO SECTION
+    =========================================== -->
+    <section class="relative w-full min-h-[82vh] flex items-center overflow-hidden bg-stone-900">
+        <!-- Background Image with Fallback -->
+        <img 
+            src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85" 
+            onerror="this.onerror=null; this.src='https://placehold.co/1800x1000/292524/FAF9F6?text=SHEEZY.OFFICIAL+COLLECTION';"
+            alt="Minimalist luxury fashion editorial" 
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-75 scale-105 transition-transform duration-1000"
+        >
+        <!-- Soft Editorial Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/40 to-transparent"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+            <div class="max-w-xl text-alabaster">
+                <p class="text-xs tracking-[0.3em] uppercase text-stone-300 mb-4">Autumn / Winter Edit — 2026</p>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-tight mb-6">
+                    Quiet Luxury,<br>
+                    <span class="italic font-light text-stone-200">Crafted to Endure.</span>
+                </h1>
+                <p class="text-sm sm:text-base text-stone-200/90 font-light leading-relaxed mb-8 max-w-md">
+                    Timeless silhouettes tailored from breathable organic linen, raw silk, and structured cotton. Designed for effortless everyday elegance.
+                </p>
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#collection" class="px-7 py-3.5 bg-alabaster text-charcoal text-xs tracking-[0.2em] uppercase font-medium rounded-full hover:bg-sand transition shadow-lg">
+                        Explore Collection
+                    </a>
+                    <a href="#client-inquiry" class="px-7 py-3.5 border border-alabaster/60 text-alabaster text-xs tracking-[0.2em] uppercase font-medium rounded-full hover:bg-alabaster/10 transition">
+                        Custom &amp; Bulk Order
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         BRAND TRUST HIGHLIGHTS
+    =========================================== -->
+    <section class="border-b border-stone-200 bg-sand/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div>
+                    <p class="font-serif text-sm md:text-base text-charcoal">100% Natural Fabrics</p>
+                    <p class="text-xs text-stoneMuted mt-0.5">Organic Linen &amp; Pure Cotton</p>
+                </div>
+                <div>
+                    <p class="font-serif text-sm md:text-base text-charcoal">Nationwide Delivery</p>
+                    <p class="text-xs text-stoneMuted mt-0.5">24-48h Express in Dhaka</p>
+                </div>
+                <div>
+                    <p class="font-serif text-sm md:text-base text-charcoal">Bespoke Tailoring</p>
+                    <p class="text-xs text-stoneMuted mt-0.5">Custom Fit &amp; Wholesale</p>
+                </div>
+                <div>
+                    <p class="font-serif text-sm md:text-base text-charcoal">Easy 7-Day Exchange</p>
+                    <p class="text-xs text-stoneMuted mt-0.5">Hassle-free Size Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         MAIN PRODUCT SHOWCASE SECTION
+    =========================================== -->
+    <section id="collection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <p class="text-xs tracking-[0.25em] uppercase text-terracotta font-medium mb-2">Curated Wardrobe</p>
+                <h2 class="font-serif text-3xl md:text-4xl text-charcoal">The Signature Collection</h2>
+            </div>
+
+            <!-- Category Filter Pills & Sort -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <!-- Category Buttons -->
+                <div id="categoryFilters" class="flex flex-wrap gap-2">
+                    <button onclick="filterCategory('all')" data-cat="all" class="cat-btn px-4 py-2 text-xs tracking-wider uppercase rounded-full bg-charcoal text-alabaster transition">All</button>
+                    <button onclick="filterCategory('essentials')" data-cat="essentials" class="cat-btn px-4 py-2 text-xs tracking-wider uppercase rounded-full bg-sand text-charcoal hover:bg-stone-200 transition">Essentials</button>
+                    <button onclick="filterCategory('outerwear')" data-cat="outerwear" class="cat-btn px-4 py-2 text-xs tracking-wider uppercase rounded-full bg-sand text-charcoal hover:bg-stone-200 transition">Outerwear</button>
+                    <button onclick="filterCategory('ethnic')" data-cat="ethnic" class="cat-btn px-4 py-2 text-xs tracking-wider uppercase rounded-full bg-sand text-charcoal hover:bg-stone-200 transition">Ethnic Luxe</button>
+                    <button onclick="filterCategory('accessories')" data-cat="accessories" class="cat-btn px-4 py-2 text-xs tracking-wider uppercase rounded-full bg-sand text-charcoal hover:bg-stone-200 transition">Accessories</button>
+                </div>
+
+                <!-- Sort Dropdown -->
+                <select id="sortSelect" onchange="renderProducts()" class="bg-white border border-stone-200 rounded-full px-4 py-2 text-xs text-charcoal focus:outline-none focus:border-charcoal cursor-pointer">
+                    <option value="featured">Sort: Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Product Grid (Populated via JS) -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+            <!-- Dynamic product cards render here -->
+        </div>
+
+        <!-- Empty State (Shown if search has no matches) -->
+        <div id="emptyState" class="hidden text-center py-16">
+            <p class="font-serif text-xl text-charcoal mb-2">No pieces match your search.</p>
+            <p class="text-sm text-stoneMuted mb-6">Try exploring another category or reset your filters.</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 bg-charcoal text-alabaster text-xs tracking-widest uppercase rounded-full hover:bg-stone-800 transition">View All Pieces</button>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         EDITORIAL LOOKBOOK GALLERY
+    =========================================== -->
+    <section id="lookbook" class="bg-sand/60 py-16 md:py-24 border-y border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <p class="text-xs tracking-[0.25em] uppercase text-terracotta font-medium mb-2">Visual Journal</p>
+                <h2 class="font-serif text-3xl md:text-4xl text-charcoal mb-3">The Aesthetic Lookbook</h2>
+                <p class="text-sm text-stoneMuted font-light">Styled in natural light to highlight drape, texture, and understated confidence.</p>
+            </div>
+
+            <!-- Asymmetric Masonry Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                <!-- Large Left Feature -->
+                <div class="md:col-span-6 relative group rounded-2xl overflow-hidden bg-stone-200 h-[420px] md:h-[520px]">
+                    <img 
+                        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/900x1000/D6D3D1/1C1917?text=Look+01';"
+                        alt="Editorial Look 01" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent flex items-end p-6">
+                        <div class="text-alabaster">
+                            <p class="text-[10px] tracking-[0.25em] uppercase text-stone-300">Look 01</p>
+                            <h3 class="font-serif text-xl">Minimalist Monochrome</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Stacked Column -->
+                <div class="md:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="relative group rounded-2xl overflow-hidden bg-stone-200 h-[250px] md:h-[250px] sm:col-span-2">
+                        <img 
+                            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/1000x500/D6D3D1/1C1917?text=Look+02';"
+                            alt="Editorial Look 02" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent flex items-end p-6">
+                            <div class="text-alabaster">
+                                <p class="text-[10px] tracking-[0.25em] uppercase text-stone-300">Look 02</p>
+                                <h3 class="font-serif text-xl">City Tailoring &amp; Drape</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative group rounded-2xl overflow-hidden bg-stone-200 h-[250px]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=700&q=80" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/700x700/D6D3D1/1C1917?text=Look+03';"
+                            alt="Editorial Look 03" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent flex items-end p-5">
+                            <div class="text-alabaster">
+                                <p class="text-[10px] tracking-[0.25em] uppercase text-stone-300">Look 03</p>
+                                <h3 class="font-serif text-lg">Sunlit Linen</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative group rounded-2xl overflow-hidden bg-stone-200 h-[250px]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=80" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/700x700/D6D3D1/1C1917?text=Look+04';"
+                            alt="Editorial Look 04" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent flex items-end p-5">
+                            <div class="text-alabaster">
+                                <p class="text-[10px] tracking-[0.25em] uppercase text-stone-300">Look 04</p>
+                                <h3 class="font-serif text-lg">Evening Silhouettes</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         BRAND PHILOSOPHY / STORY
+    =========================================== -->
+    <section id="story" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="rounded-2xl overflow-hidden bg-sand aspect-[4/3]">
+                <img 
+                    src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80" 
+                    onerror="this.onerror=null; this.src='https://placehold.co/1000x750/EFECE6/1C1917?text=Craftsmanship';"
+                    alt="Atelier fabric craftsmanship" 
+                    class="w-full h-full object-cover"
+                >
+            </div>
+            <div class="lg:pl-6">
+                <p class="text-xs tracking-[0.25em] uppercase text-terracotta font-medium mb-3">Our Philosophy</p>
+                <h2 class="font-serif text-3xl md:text-4xl text-charcoal leading-snug mb-5">
+                    Slow Fashion Rooted in Thoughtful Craftsmanship.
+                </h2>
+                <p class="text-sm sm:text-base text-stoneMuted leading-relaxed mb-5">
+                    Every garment at Sheezy.official is produced in small batches to eliminate waste and guarantee impeccable stitch quality. We partner directly with skilled local artisans to bring international minimalist aesthetics right to your wardrobe.
+                </p>
+                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-stone-200">
+                    <div>
+                        <p class="font-serif text-2xl text-charcoal">2,400+</p>
+                        <p class="text-xs text-stoneMuted mt-1">Happy Clients</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl text-charcoal">100%</p>
+                        <p class="text-xs text-stoneMuted mt-1">Breathable Fabric</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl text-charcoal">4.9★</p>
+                        <p class="text-xs text-stoneMuted mt-1">Client Rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CLIENT GENERATION: BESPOKE, WHOLESALE & STYLING
+    =========================================== -->
+    <section id="client-inquiry" class="bg-charcoal text-alabaster py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Copy: Value Proposition for Leads -->
+                <div class="lg:col-span-5">
+                    <p class="text-xs tracking-[0.25em] uppercase text-terracotta font-medium mb-3">Client &amp; Partner Portal</p>
+                    <h2 class="font-serif text-3xl md:text-4xl leading-tight mb-5">
+                        Looking for Custom Tailoring, Styling, or Wholesale?
+                    </h2>
+                    <p class="text-sm text-stone-300 font-light leading-relaxed mb-8">
+                        Whether you want a bespoke outfit tailored to your exact measurements, corporate/event styling, or want to stock our pieces in your boutique, leave your details below. Our client concierge responds within 2 hours.
+                    </p>
+
+                    <div class="space-y-4 text-sm text-stone-300">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-stone-800 flex items-center justify-center text-terracotta text-xs">01</span>
+                            <span>Direct 1-on-1 WhatsApp Styling Consultation</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-stone-800 flex items-center justify-center text-terracotta text-xs">02</span>
+                            <span>Exclusive Wholesale Pricing for Boutiques (MOQ 15 pcs)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-stone-800 flex items-center justify-center text-terracotta text-xs">03</span>
+                            <span>Priority Access to Limited Capsule Drops</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Lead Generation Form -->
+                <div class="lg:col-span-7 bg-stone-900/90 border border-stone-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                    <form id="leadForm" onsubmit="handleLeadSubmit(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs tracking-wider uppercase text-stone-400 mb-2">Full Name *</label>
+                                <input id="leadName" type="text" required placeholder="e.g. Ayesha Rahman" class="w-full bg-stone-950 border border-stone-700 rounded-xl px-4 py-3 text-sm text-alabaster placeholder:text-stone-600 focus:outline-none focus:border-terracotta transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs tracking-wider uppercase text-stone-400 mb-2">Phone / WhatsApp *</label>
+                                <input id="leadPhone" type="tel" required placeholder="e.g. 017XXXXXXXX" class="w-full bg-stone-950 border border-stone-700 rounded-xl px-4 py-3 text-sm text-alabaster placeholder:text-stone-600 focus:outline-none focus:border-terracotta transition">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs tracking-wider uppercase text-stone-400 mb-2">Email Address</label>
+                                <input id="leadEmail" type="email" placeholder="you@example.com" class="w-full bg-stone-950 border border-stone-700 rounded-xl px-4 py-3 text-sm text-alabaster placeholder:text-stone-600 focus:outline-none focus:border-terracotta transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs tracking-wider uppercase text-stone-400 mb-2">Inquiry Type *</label>
+                                <select id="leadType" class="w-full bg-stone-950 border border-stone-700 rounded-xl px-4 py-3 text-sm text-alabaster focus:outline-none focus:border-terracotta transition">
+                                    <option value="Custom Bespoke Order">Custom Bespoke Order</option>
+                                    <option value="Personal Styling Session">Personal Styling Session</option>
+                                    <option value="Wholesale / Stockist">Wholesale / Boutique Stockist</option>
+                                    <option value="Bulk / Corporate Order">Bulk / Event Order</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs tracking-wider uppercase text-stone-400 mb-2">Tell us what you are looking for</label>
+                            <textarea id="leadMessage" rows="3" placeholder="Share preferred colors, sizes, event date, or estimated quantity..." class="w-full bg-stone-950 border border-stone-700 rounded-xl px-4 py-3 text-sm text-alabaster placeholder:text-stone-600 focus:outline-none focus:border-terracotta transition"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-alabaster text-charcoal text-xs tracking-[0.2em] uppercase font-medium rounded-full hover:bg-sand transition cursor-pointer">
+                                Submit Inquiry
+                            </button>
+                            <button type="button" onclick="openWhatsAppGeneral()" class="w-full sm:w-auto px-6 py-3.5 border border-stone-700 text-stone-300 text-xs tracking-[0.15em] uppercase rounded-full hover:border-alabaster hover:text-alabaster transition cursor-pointer">
+                                Chat on WhatsApp Directly
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         VIP CLUB NEWSLETTER (LEAD CAPTURE)
+    =========================================== -->
+    <section class="bg-sand py-16 border-b border-stone-200">
+        <div class="max-w-xl mx-auto px-4 text-center">
+            <p class="text-xs tracking-[0.25em] uppercase text-terracotta font-medium mb-2">The Inner Circle</p>
+            <h2 class="font-serif text-2xl sm:text-3xl text-charcoal mb-3">Unlock 10% Off Your First Order</h2>
+            <p class="text-sm text-stoneMuted mb-6">Join our private client list for early access to new collections and private seasonal sales.</p>
+            <form onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row gap-3">
+                <input id="newsletterEmail" type="email" required placeholder="Enter your email address" class="flex-1 bg-white border border-stone-300 rounded-full px-5 py-3 text-sm text-charcoal focus:outline-none focus:border-charcoal">
+                <button type="submit" class="px-7 py-3 bg-charcoal text-alabaster text-xs tracking-[0.2em] uppercase rounded-full hover:bg-stone-800 transition cursor-pointer">
+                    Join VIP List
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="bg-alabaster text-stoneMuted pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-stone-200">
+                <div class="md:col-span-2">
+                    <span class="font-serif text-xl tracking-[0.2em] text-charcoal">SHEEZY.OFFICIAL</span>
+                    <p class="text-sm mt-3 max-w-sm leading-relaxed">
+                        A contemporary minimalist fashion label crafted for modern wardrobes. Showcasing timeless design and effortless elegance.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xs tracking-[0.2em] uppercase text-charcoal font-medium mb-4">Navigation</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#collection" class="hover:text-charcoal transition">Shop Collection</a></li>
+                        <li><a href="#lookbook" class="hover:text-charcoal transition">Editorial Lookbook</a></li>
+                        <li><a href="#story" class="hover:text-charcoal transition">Our Philosophy</a></li>
+                        <li><a href="#client-inquiry" class="hover:text-charcoal transition">Wholesale &amp; Bespoke</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs tracking-[0.2em] uppercase text-charcoal font-medium mb-4">Studio &amp; Contact</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>Banani, Road 11, Dhaka</li>
+                        <li>hello@sheezy.official</li>
+                        <li>+880 1700-000000</li>
+                        <li>Sat – Thu: 11:00 AM – 8:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs gap-3">
+                <p>&copy; 2026 Sheezy.official. All rights reserved.</p>
+                <p>Cash on Delivery • bKash • Nagad Accepted</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         PRODUCT QUICK VIEW MODAL
+    =========================================== -->
+    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/60 backdrop-blur-sm p-4">
+        <div class="bg-alabaster rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 relative max-h-[90vh] overflow-y-auto">
+            <!-- Close Button -->
+            <button onclick="closeQuickView()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-alabaster/90 text-charcoal flex items-center justify-center hover:bg-sand transition cursor-pointer" aria-label="Close modal">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Product Image -->
+            <div class="bg-sand aspect-[3/4] md:aspect-auto md:h-full">
+                <img id="qvImage" src="" alt="Product Preview" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Product Details -->
+            <div class="p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <p id="qvCategory" class="text-[10px] tracking-[0.25em] uppercase text-terracotta font-medium mb-1"></p>
+                    <h3 id="qvTitle" class="font-serif text-2xl text-charcoal mb-2"></h3>
+                    <p id="qvPrice" class="text-lg font-medium text-charcoal mb-4"></p>
+                    <p id="qvDesc" class="text-sm text-stoneMuted leading-relaxed mb-5"></p>
+
+                    <div class="text-xs text-stoneMuted mb-5 pb-4 border-b border-stone-200">
+                        <span class="font-medium text-charcoal">Fabric &amp; Care:</span> <span id="qvFabric"></span>
+                    </div>
+
+                    <!-- Size Selector -->
+                    <div class="mb-6">
+                        <label class="block text-xs tracking-wider uppercase text-charcoal font-medium mb-2.5">Select Size</label>
+                        <div id="qvSizes" class="flex gap-2">
+                            <!-- Sizes injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="space-y-3">
+                    <button id="qvAddToBagBtn" class="w-full py-3.5 bg-charcoal text-alabaster text-xs tracking-[0.2em] uppercase font-medium rounded-full hover:bg-stone-800 transition cursor-pointer">
+                        Add to Shopping Bag
+                    </button>
+                    <button id="qvWhatsAppBtn" class="w-full py-3 border border-stone-300 text-charcoal text-xs tracking-[0.15em] uppercase font-medium rounded-full hover:bg-sand transition cursor-pointer">
+                        Order Directly via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SLIDE-OVER SHOPPING BAG (CART DRAWER)
+    =========================================== -->
+    <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-charcoal/50 backdrop-blur-xs transition-opacity" onclick="toggleCart(false)"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-alabaster shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 border-b border-stone-200 flex items-center justify-between">
+            <div>
+                <h3 class="font-serif text-xl text-charcoal">Shopping Bag</h3>
+                <p id="cartItemCountText" class="text-xs text-stoneMuted">0 items</p>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 text-charcoal hover:bg-sand rounded-full transition cursor-pointer" aria-label="Close bag">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+            <!-- Dynamic Cart Items -->
+        </div>
+
+        <!-- Cart Footer (Promo, Shipping, Total, Checkout) -->
+        <div id="cartFooter" class="border-t border-stone-200 px-6 py-5 bg-sand/40 space-y-4 hidden">
+            <!-- Promo Code Input -->
+            <div class="flex gap-2">
+                <input id="promoInput" type="text" placeholder="Promo code (try SHEEZY10)" class="flex-1 bg-white border border-stone-200 rounded-full px-4 py-2 text-xs focus:outline-none focus:border-charcoal">
+                <button onclick="applyPromoCode()" class="px-4 py-2 bg-charcoal text-alabaster text-xs tracking-wider uppercase rounded-full hover:bg-stone-800 transition cursor-pointer">Apply</button>
+            </div>
+
+            <!-- Delivery Zone -->
+            <div class="flex items-center justify-between text-xs">
+                <label for="deliveryZone" class="text-stoneMuted">Delivery Area:</label>
+                <select id="deliveryZone" onchange="updateCartUI()" class="bg-white border border-stone-200 rounded-lg px-2.5 py-1.5 text-xs text-charcoal focus:outline-none">
+                    <option value="80">Inside Dhaka (৳80)</option>
+                    <option value="150">Outside Dhaka (৳150)</option>
+                </select>
+            </div>
+
+            <!-- Totals -->
+            <div class="space-y-1.5 text-sm pt-2 border-t border-stone-200">
+                <div class="flex justify-between text-stoneMuted">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">৳0</span>
+                </div>
+                <div id="discountRow" class="hidden justify-between text-terracotta">
+                    <span>Discount (10%)</span>
+                    <span id="cartDiscount">-৳0</span>
+                </div>
+                <div class="flex justify-between text-stoneMuted">
+                    <span>Delivery</span>
+                    <span id="cartDelivery">৳80</span>
+                </div>
+                <div class="flex justify-between font-medium text-charcoal text-base pt-2 border-t border-stone-200">
+                    <span>Total</span>
+                    <span id="cartTotal">৳0</span>
+                </div>
+            </div>
+
+            <button onclick="openCheckoutModal()" class="w-full py-3.5 bg-charcoal text-alabaster text-xs tracking-[0.2em] uppercase font-medium rounded-full hover:bg-stone-800 transition cursor-pointer">
+                Proceed to Checkout
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==========================================
+         CHECKOUT MODAL
+    =========================================== -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/60 backdrop-blur-sm p-4">
+        <div class="bg-alabaster rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 p-2 text-charcoal hover:bg-sand rounded-full transition cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Checkout Form View -->
+            <div id="checkoutFormView">
+                <p class="text-[10px] tracking-[0.25em] uppercase text-terracotta font-medium mb-1">Express Checkout</p>
+                <h3 class="font-serif text-2xl text-charcoal mb-5">Complete Your Order</h3>
+
+                <form onsubmit="handleOrderSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-stoneMuted mb-1.5">Full Name *</label>
+                        <input id="custName" type="text" required placeholder="Your full name" class="w-full bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-charcoal">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-stoneMuted mb-1.5">Phone Number *</label>
+                        <input id="custPhone" type="tel" required placeholder="01XXXXXXXXX" class="w-full bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-charcoal">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-stoneMuted mb-1.5">Delivery Address *</label>
+                        <textarea id="custAddress" rows="2" required placeholder="House, Road, Area, City" class="w-full bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-charcoal"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-stoneMuted mb-1.5">Payment Method</label>
+                        <select id="custPayment" class="w-full bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-charcoal">
+                            <option value="Cash on Delivery">Cash on Delivery</option>
+                            <option value="bKash Merchant">bKash (Send Money / Payment)</option>
+                            <option value="Nagad">Nagad</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-sand/70 rounded-xl p-4 flex items-center justify-between text-sm">
+                        <span class="text-stoneMuted">Total Payable:</span>
+                        <span id="checkoutTotalAmount" class="font-serif text-lg font-medium text-charcoal">৳0</span>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 bg-charcoal text-alabaster text-xs tracking-[0.2em] uppercase font-medium rounded-full hover:bg-stone-800 transition cursor-pointer">
+                        Confirm Order
+                    </button>
+                </form>
+            </div>
+
+            <!-- Order Confirmation View -->
+            <div id="checkoutSuccessView" class="hidden text-center py-6">
+                <div class="w-14 h-14 bg-stone-900 text-alabaster rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <p class="text-xs tracking-[0.2em] uppercase text-terracotta mb-1">Thank You</p>
+                <h3 class="font-serif text-2xl text-charcoal mb-2">Order Confirmed!</h3>
+                <p class="text-sm text-stoneMuted mb-4">Your Order ID is <span id="confirmedOrderId" class="font-medium text-charcoal"></span>. Our team will call you shortly to verify delivery.</p>
+                
+                <div class="space-y-3 mt-6">
+                    <button id="sendOrderWhatsAppBtn" class="w-full py-3 bg-charcoal text-alabaster text-xs tracking-[0.15em] uppercase rounded-full hover:bg-stone-800 transition cursor-pointer">
+                        Send Order Receipt to WhatsApp
+                    </button>
+                    <button onclick="closeCheckoutModal()" class="w-full py-3 border border-stone-300 text-charcoal text-xs tracking-[0.15em] uppercase rounded-full hover:bg-sand transition cursor-pointer">
+                        Continue Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         CUSTOM TOAST NOTIFICATION CONTAINER
+    =========================================== -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==========================================
+         APPLICATION JAVASCRIPT
+    =========================================== -->
+    <script>
+        /* ========================================================
+           1. CONFIGURATION & PRODUCT CATALOG
+           Update WHATSAPP_NUMBER with your own business number
+           (Country code + number without '+' or spaces)
+        ======================================================== */
+        const STORE_WHATSAPP_NUMBER = "8801700000000";
+
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "Sandstone Relaxed Linen Shirt",
+                category: "essentials",
+                price: 2450,
+                badge: "Bestseller",
+                fabric: "100% Breathable European Flax Linen. Gentle cold wash.",
+                desc: "An effortlessly draped button-down crafted from airy organic linen. Features mother-of-pearl buttons and a relaxed tailored silhouette.",
+                image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80",
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 2,
+                name: "Oatmeal Structured Trench Coat",
+                category: "outerwear",
+                price: 5800,
+                badge: "New Drop",
+                fabric: "Water-resistant Cotton Gabardine with satin lining.",
+                desc: "A timeless double-breasted trench with a clean storm flap and waist tie. Designed to elevate both casual denim and evening wear.",
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80",
+                sizes: ["S", "M", "L"]
+            },
+            {
+                id: 3,
+                name: "Ivory Raw Silk Festive Kurta Set",
+                category: "ethnic",
+                price: 4950,
+                badge: "Limited",
+                fabric: "Pure Mulberry Raw Silk blend with minimalist hand-stitch.",
+                desc: "Understated festive luxury. Clean ivory kurta paired with wide-leg trousers, finished with subtle tonal embroidery along the cuff.",
+                image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=700&q=80",
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 4,
+                name: "Charcoal Pleated Wide Trousers",
+                category: "essentials",
+                price: 2900,
+                badge: "",
+                fabric: "Heavyweight Tencel & Cotton Twill.",
+                desc: "High-waisted architectural trousers featuring deep front pleats and fluid movement from studio meetings to dinner.",
+                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80",
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 5,
+                name: "Espresso Oversized Wool Blazer",
+                category: "outerwear",
+                price: 5200,
+                badge: "Trending",
+                fabric: "Lightweight Merino Wool Blend.",
+                desc: "Softly padded shoulders and a boxy, modern cut in rich espresso brown. The ultimate layering staple.",
+                image: "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=700&q=80",
+                sizes: ["S", "M", "L"]
+            },
+            {
+                id: 6,
+                name: "Terracotta Handloom Muslin Wrap",
+                category: "ethnic",
+                price: 3600,
+                badge: "Artisan",
+                fabric: "Fine Handwoven Jamdani-inspired Cotton Muslin.",
+                desc: "Delicate, featherlight drape dyed in warm earthy terracotta. Handcrafted by local weavers for modern minimalist styling.",
+                image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80",
+                sizes: ["Free Size"]
+            },
+            {
+                id: 7,
+                name: "Sculpted Vegan Leather Tote",
+                category: "accessories",
+                price: 3200,
+                badge: "",
+                fabric: "Pebbled Matte Vegan Leather with suede interior.",
+                desc: "Spacious enough for a 14-inch laptop and daily essentials while keeping an ultra-sleek, structured profile.",
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80",
+                sizes: ["One Size"]
+            },
+            {
+                id: 8,
+                name: "Minimalist Gold Plated Hoop Set",
+                category: "accessories",
+                price: 1450,
+                badge: "Gift Ready",
+                fabric: "18K Gold Plated Stainless Steel (Tarnish-Free).",
+                desc: "Featherlight sculptural hoops designed to pair seamlessly with neutral linen and silk silhouettes.",
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80",
+                sizes: ["One Size"]
+            }
+        ];
+
+        /* ========================================================
+           2. APPLICATION STATE
+        ======================================================== */
+        let currentCategory = "all";
+        let searchQuery = "";
+        let cart = [];
+        let promoApplied = false;
+        let selectedQuickViewSize = "";
+        let lastOrderSummaryText = "";
+
+        /* ========================================================
+           3. INITIALIZATION
+        ======================================================== */
+        window.onload = function () {
+            try {
+                const savedCart = localStorage.getItem("sheezy_official_cart");
+                if (savedCart) cart = JSON.parse(savedCart);
+            } catch (e) {
+                console.error("Storage load skipped:", e);
+            }
+            renderProducts();
+            updateCartUI();
+        };
+
+        /* ========================================================
+           4. RENDER PRODUCTS & FILTERING
+        ======================================================== */
+        function renderProducts() {
+            const grid = document.getElementById("productGrid");
+            const emptyState = document.getElementById("emptyState");
+            const sortVal = document.getElementById("sortSelect").value;
+
+            // Filter by category and search query
+            let filtered = PRODUCTS.filter(p => {
+                const matchesCat = currentCategory === "all" || p.category === currentCategory;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      p.desc.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCat && matchesSearch;
+            });
+
+            // Sort results
+            if (sortVal === "price-asc") filtered.sort((a, b) => a.price - b.price);
+            if (sortVal === "price-desc") filtered.sort((a, b) => b.price - a.price);
+
+            grid.innerHTML = "";
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+
+            filtered.forEach(product => {
+                const fallbackUrl = `https://placehold.co/600x800/EFECE6/1C1917?text=${encodeURIComponent(product.name)}`;
+                const badgeHtml = product.badge
+                    ? `<span class="absolute top-3 left-3 bg-alabaster/90 backdrop-blur-sm text-charcoal text-[10px] tracking-[0.15em] uppercase px-3 py-1 rounded-full font-medium">${product.badge}</span>`
+                    : "";
+
+                const card = document.createElement("div");
+                card.className = "group flex flex-col";
+                card.innerHTML = `
+                    <div class="relative rounded-2xl overflow-hidden bg-sand aspect-[3/4] mb-4 cursor-pointer" onclick="openQuickView(${product.id})">
+                        <img 
+                            src="${product.image}" 
+                            onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                            alt="${product.name}" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                        >
+                        ${badgeHtml}
+                        <!-- Hover Quick Action Bar -->
+                        <div class="absolute inset-x-3 bottom-3 flex gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 translate-y-0 md:translate-y-2 md:group-hover:translate-y-0 transition-all duration-300">
+                            <button onclick="event.stopPropagation(); openQuickView(${product.id})" class="flex-1 py-2.5 bg-alabaster/95 text-charcoal text-[11px] tracking-wider uppercase font-medium rounded-full hover:bg-white transition shadow-sm cursor-pointer">
+                                Quick View
+                            </button>
+                            <button onclick="event.stopPropagation(); addToCart(${product.id}, '${product.sizes[0]}')" class="px-4 py-2.5 bg-charcoal/95 text-alabaster text-[11px] tracking-wider uppercase font-medium rounded-full hover:bg-charcoal transition shadow-sm cursor-pointer">
+                                + Bag
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start gap-2 px-1">
+                        <div>
+                            <p class="text-[10px] tracking-[0.2em] uppercase text-stoneMuted">${product.category}</p>
+                            <h3 onclick="openQuickView(${product.id})" class="font-serif text-base text-charcoal hover:text-terracotta transition cursor-pointer mt-0.5">${product.name}</h3>
+                        </div>
+                        <p class="text-sm font-medium text-charcoal whitespace-nowrap">৳${product.price.toLocaleString()}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.remove("bg-sand", "text-charcoal");
+                    btn.classList.add("bg-charcoal", "text-alabaster");
+                } else {
+                    btn.classList.remove("bg-charcoal", "text-alabaster");
+                    btn.classList.add("bg-sand", "text-charcoal");
+                }
+            });
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim();
+            renderProducts();
+        }
+
+        function toggleSearchBar() {
+            const bar = document.getElementById("searchBarContainer");
+            bar.classList.toggle("hidden");
+            if (!bar.classList.contains("hidden")) {
+                document.getElementById("searchInput").focus();
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById("searchInput").value = "";
+            searchQuery = "";
+            document.getElementById("searchBarContainer").classList.add("hidden");
+            renderProducts();
+        }
+
+        function resetFilters() {
+            searchQuery = "";
+            document.getElementById("searchInput").value = "";
+            filterCategory("all");
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById("mobileMenu").classList.toggle("hidden");
+        }
+
+        /* ========================================================
+           5. QUICK VIEW MODAL
+        ======================================================== */
+        function openQuickView(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            selectedQuickViewSize = product.sizes[0];
+            const fallbackUrl = `https://placehold.co/600x800/EFECE6/1C1917?text=${encodeURIComponent(product.name)}`;
+
+            const imgEl = document.getElementById("qvImage");
+            imgEl.src = product.image;
+            imgEl.onerror = () => { imgEl.src = fallbackUrl; };
+
+            document.getElementById("qvCategory").textContent = product.category;
+            document.getElementById("qvTitle").textContent = product.name;
+            document.getElementById("qvPrice").textContent = `৳${product.price.toLocaleString()}`;
+            document.getElementById("qvDesc").textContent = product.desc;
+            document.getElementById("qvFabric").textContent = product.fabric;
+
+            // Render size buttons
+            const sizeContainer = document.getElementById("qvSizes");
+            sizeContainer.innerHTML = "";
+            product.sizes.forEach(size => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = size;
+                btn.className = `qv-size-btn px-4 py-2 text-xs rounded-lg border transition cursor-pointer ${
+                    size === selectedQuickViewSize
+                        ? "bg-charcoal text-alabaster border-charcoal"
+                        : "bg-white text-charcoal border-stone-300 hover:border-charcoal"
+                }`;
+                btn.onclick = () => {
+                    selectedQuickViewSize = size;
+                    document.querySelectorAll(".qv-size-btn").forEach(b => {
+                        b.className = "qv-size-btn px-4 py-2 text-xs rounded-lg border transition cursor-pointer bg-white text-charcoal border-stone-300 hover:border-charcoal";
+                    });
+                    btn.className = "qv-size-btn px-4 py-2 text-xs rounded-lg border transition cursor-pointer bg-charcoal text-alabaster border-charcoal";
+                };
+                sizeContainer.appendChild(btn);
+            });
+
+            // Bind Add to Bag button
+            document.getElementById("qvAddToBagBtn").onclick = () => {
+                addToCart(product.id, selectedQuickViewSize);
+                closeQuickView();
+            };
+
+            // Bind Direct WhatsApp Order button
+            document.getElementById("qvWhatsAppBtn").onclick = () => {
+                const msg = `Hello Sheezy.official! I would like to order:\n\n• Product: ${product.name}\n• Size: ${selectedQuickViewSize}\n• Price: ৳${product.price.toLocaleString()}\n\nPlease confirm availability.`;
+                window.open(`https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+            };
+
+            const modal = document.getElementById("quickViewModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById("quickViewModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        /* ========================================================
+           6. SHOPPING CART LOGIC
+        ======================================================== */
+        function addToCart(productId, size) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId && item.size === size);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    size: size,
+                    qty: 1
+                });
+            }
+
+            saveCart();
+            updateCartUI();
+            showToast(`Added "${product.name}" (${size}) to your bag`);
+        }
+
+        function updateQuantity(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart();
+            updateCartUI();
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem("sheezy_official_cart", JSON.stringify(cart));
+            } catch (e) {
+                console.error("Storage save skipped:", e);
+            }
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const discount = promoApplied ? Math.round(subtotal * 0.1) : 0;
+            const deliverySelect = document.getElementById("deliveryZone");
+            let delivery = deliverySelect ? parseInt(deliverySelect.value, 10) : 80;
+            // Free delivery inside Dhaka if subtotal >= 3500
+            if (delivery === 80 && subtotal >= 3500) {
+                delivery = 0;
+            }
+            const total = subtotal - discount + delivery;
+            return { subtotal, discount, delivery, total };
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById("cartItemsContainer");
+            const footer = document.getElementById("cartFooter");
+            const badge = document.getElementById("cartBadge");
+            const countText = document.getElementById("cartItemCountText");
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.textContent = totalItems;
+            countText.textContent = `${totalItems} ${totalItems === 1 ? "item" : "items"}`;
+
+            if (totalItems > 0) {
+                badge.classList.remove("scale-0");
+                badge.classList.add("scale-100");
+            } else {
+                badge.classList.add("scale-0");
+                badge.classList.remove("scale-100");
+            }
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-16">
+                        <p class="font-serif text-xl text-charcoal mb-2">Your bag is empty</p>
+                        <p class="text-xs text-stoneMuted mb-6 max-w-xs">Explore our curated minimalist collection and add your favorite pieces.</p>
+                        <button onclick="toggleCart(false)" class="px-6 py-2.5 bg-charcoal text-alabaster text-xs tracking-widest uppercase rounded-full hover:bg-stone-800 transition cursor-pointer">Start Shopping</button>
+                    </div>
+                `;
+                footer.classList.add("hidden");
+                return;
+            }
+
+            footer.classList.remove("hidden");
+            container.innerHTML = "";
+
+            cart.forEach((item, idx) => {
+                const fallbackUrl = `https://placehold.co/120x160/EFECE6/1C1917?text=Item`;
+                const row = document.createElement("div");
+                row.className = "flex gap-4 pb-4 border-b border-stone-200/80";
+                row.innerHTML = `
+                    <img src="${item.image}" onerror="this.onerror=null; this.src='${fallbackUrl}';" alt="${item.name}" class="w-16 h-20 object-cover rounded-xl bg-sand shrink-0">
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-serif text-sm text-charcoal leading-snug">${item.name}</h4>
+                            <p class="text-xs text-stoneMuted mt-0.5">Size: ${item.size}</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <div class="flex items-center border border-stone-300 rounded-full bg-white">
+                                <button onclick="updateQuantity(${idx}, -1)" class="px-2.5 py-0.5 text-xs text-charcoal hover:bg-sand rounded-l-full cursor-pointer">−</button>
+                                <span class="px-2 text-xs font-medium">${item.qty}</span>
+                                <button onclick="updateQuantity(${idx}, 1)" class="px-2.5 py-0.5 text-xs text-charcoal hover:bg-sand rounded-r-full cursor-pointer">+</button>
+                            </div>
+                            <span class="text-sm font-medium text-charcoal">৳${(item.price * item.qty).toLocaleString()}</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+
+            const { subtotal, discount, delivery, total } = calculateTotals();
+            document.getElementById("cartSubtotal").textContent = `৳${subtotal.toLocaleString()}`;
+            document.getElementById("cartDelivery").textContent = delivery === 0 ? "FREE" : `৳${delivery}`;
+            document.getElementById("cartTotal").textContent = `৳${total.toLocaleString()}`;
+
+            const discountRow = document.getElementById("discountRow");
+            if (promoApplied) {
+                discountRow.classList.remove("hidden");
+                discountRow.classList.add("flex");
+                document.getElementById("cartDiscount").textContent = `-৳${discount.toLocaleString()}`;
+            } else {
+                discountRow.classList.add("hidden");
+                discountRow.classList.remove("flex");
+            }
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById("cartDrawer");
+            const overlay = document.getElementById("cartOverlay");
+            if (open) {
+                overlay.classList.remove("hidden");
+                drawer.classList.remove("translate-x-full");
+            } else {
+                overlay.classList.add("hidden");
+                drawer.classList.add("translate-x-full");
+            }
+        }
+
+        function applyPromoCode() {
+            const code = document.getElementById("promoInput").value.trim().toUpperCase();
+            if (code === "SHEEZY10") {
+                promoApplied = true;
+                updateCartUI();
+                showToast("Promo code SHEEZY10 applied! 10% off unlocked.");
+            } else {
+                showToast("Invalid code. Try using SHEEZY10 for 10% off.");
+            }
+        }
+
+        function copyPromoCode(code) {
+            const temp = document.createElement("textarea");
+            temp.value = code;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            showToast(`Copied promo code: ${code}`);
+        }
+
+        /* ========================================================
+           7. CHECKOUT & ORDER CONFIRMATION
+        ======================================================== */
+        function openCheckoutModal() {
+            if (cart.length === 0) return;
+            toggleCart(false);
+
+            const { total } = calculateTotals();
+            document.getElementById("checkoutTotalAmount").textContent = `৳${total.toLocaleString()}`;
+            document.getElementById("checkoutFormView").classList.remove("hidden");
+            document.getElementById("checkoutSuccessView").classList.add("hidden");
+
+            const modal = document.getElementById("checkoutModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById("checkoutModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("custName").value.trim();
+            const phone = document.getElementById("custPhone").value.trim();
+            const address = document.getElementById("custAddress").value.trim();
+            const payment = document.getElementById("custPayment").value;
+            const { total } = calculateTotals();
+
+            const orderId = "SHEEZY-" + Math.floor(100000 + Math.random() * 900000);
+            const itemsList = cart.map(i => `- ${i.name} (${i.size}) x${i.qty} = ৳${(i.price * i.qty).toLocaleString()}`).join("\n");
+
+            lastOrderSummaryText = `New Order: ${orderId}\n\nCustomer: ${name}\nPhone: ${phone}\nAddress: ${address}\nPayment: ${payment}\n\nItems:\n${itemsList}\n\nTotal Payable: ৳${total.toLocaleString()}`;
+
+            document.getElementById("confirmedOrderId").textContent = orderId;
+            document.getElementById("sendOrderWhatsAppBtn").onclick = () => {
+                window.open(`https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(lastOrderSummaryText)}`, "_blank");
+            };
+
+            // Clear cart after successful order
+            cart = [];
+            promoApplied = false;
+            saveCart();
+            updateCartUI();
+
+            document.getElementById("checkoutFormView").classList.add("hidden");
+            document.getElementById("checkoutSuccessView").classList.remove("hidden");
+            e.target.reset();
+        }
+
+        /* ========================================================
+           8. CLIENT GENERATION & NEWSLETTER FORMS
+        ======================================================== */
+        function handleLeadSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById("leadName").value.trim();
+            const phone = document.getElementById("leadPhone").value.trim();
+            const type = document.getElementById("leadType").value;
+            const msg = document.getElementById("leadMessage").value.trim();
+
+            showToast(`Thank you, ${name}! Our concierge will reach out to ${phone} shortly.`);
+
+            // Optionally prepare WhatsApp lead message for immediate conversion
+            const waMsg = `Hello Sheezy.official! New Client Inquiry:\n• Name: ${name}\n• Phone: ${phone}\n• Interest: ${type}\n• Details: ${msg || "N/A"}`;
+            console.info("Captured Client Lead:", { name, phone, type, msg, waLink: `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}` });
+
+            e.target.reset();
+        }
+
+        function openWhatsAppGeneral() {
+            const msg = "Hello Sheezy.official! I am interested in your clothing collection / bespoke services.";
+            window.open(`https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            document.getElementById("newsletterEmail").value = "";
+            showToast("Welcome to the VIP List! Use code SHEEZY10 for 10% off.");
+        }
+
+        function openWhatsAppGeneral() {
+            const msg = "Hello Aura Atelier! I am interested in your clothing collection / bespoke services.";
+            window.open(`https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            document.getElementById("newsletterEmail").value = "";
+            showToast("Welcome to the VIP List! Use code AURA10 for 10% off.");
+        }
+
+        /* ========================================================
+           9. CUSTOM TOAST NOTIFICATIONS
+        ======================================================== */
+        function showToast(message) {
+            const container = document.getElementById("toastContainer");
+            const toast = document.createElement("div");
+            toast.className = "bg-charcoal text-alabaster text-xs sm:text-sm px-5 py-3 rounded-full shadow-xl border border-stone-700 transform transition-all duration-300 translate-y-4 opacity-0 pointer-events-auto";
+            toast.textContent = message;
+
+            container.appendChild(toast);
+
+            // Trigger entrance animation
+            requestAnimationFrame(() => {
+                toast.classList.remove("translate-y-4", "opacity-0");
+            });
+
+            // Auto dismiss after 3.2 seconds
+            setTimeout(() => {
+                toast.classList.add("translate-y-4", "opacity-0");
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
+```
